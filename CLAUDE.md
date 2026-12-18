@@ -1,6 +1,6 @@
 # modulus-js
 
-Global JavaScript for Webflow sites built on the Modulus v4 starter (Inch). Replaces Slater.
+Global JavaScript for Webflow sites built on the Modulus v4 starter (Inch).
 This repo is a GitHub template: every client site gets its own copy (`inch-digital/<client>-js`).
 
 ## Stack

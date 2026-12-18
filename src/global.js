@@ -1,5 +1,5 @@
 // Modulus JS - global.js
-// Osmo Barba boilerplate (one file, same setup as before in Slater).
+// Osmo Barba boilerplate.
 // Built by Vite to dist/main.js and served via jsDelivr.
 
 

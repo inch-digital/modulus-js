@@ -1,8 +1,8 @@
 # modulus-js
 
-De globale JavaScript voor Webflow-sites op de Modulus v4-starter van Inch. Vervangt Slater.
+De globale JavaScript voor Webflow-sites op de Modulus v4-starter van Inch.
 
-Alle code staat in één bestand, `src/global.js`, met dezelfde opzet als de Osmo-boilerplate in Slater. Vite bouwt het naar `dist/main.js` en jsDelivr serveert dat gratis vanaf GitHub.
+Alle code staat in één bestand, `src/global.js`, met de opzet van de Osmo Barba-boilerplate. Vite bouwt het naar `dist/main.js` en jsDelivr serveert dat gratis vanaf GitHub.
 
 ## Nieuwe site starten
 Deze repo is je sjabloon, net als Modulus v4 in Webflow.
