@@ -1,9 +1,9 @@
-<!-- Modulus JS loader. Plaats NA de Lenis- en Barba-scripts in Site settings > Footer code. -->
-<!-- Dev-modus: open de site met ?dev (blijft aan via localStorage), uitzetten met ?dev=0. -->
+<!-- Modulus JS loader. Place AFTER the Lenis and Barba scripts in Site settings > Footer code. -->
+<!-- Dev mode: open the site with ?dev (stays on via localStorage), turn off with ?dev=0. -->
 <script>
 (function () {
-  var REPO = "inch-digital/modulus-js"; // per site: de repo van die klant, bv. "inch-digital/klantnaam-js"
-  var VERSION = "1.1.0"; // na een release hier ophogen
+  var REPO = "inch-digital/modulus-js"; // per site: that client's repo, e.g. "inch-digital/clientname-js"
+  var VERSION = "1.1.0"; // bump after each release
   var CDN = "https://cdn.jsdelivr.net/gh/" + REPO + "@v" + VERSION + "/dist/main.js";
   var LOCAL = "http://localhost:5173/src/global.js";
   var params = new URLSearchParams(location.search);
@@ -17,12 +17,12 @@
     s.type = "module";
     s.src = LOCAL;
     s.onerror = function () {
-      console.warn("[modulus] Lokale dev-server niet bereikbaar, CDN-versie geladen.");
+      console.warn("[modulus] Local dev server not reachable, loaded the CDN version.");
       var f = document.createElement("script");
       f.src = CDN;
       document.body.appendChild(f);
     };
-    console.info("[modulus] DEV-modus: code van localhost. Uitzetten met ?dev=0");
+    console.info("[modulus] DEV mode: code from localhost. Turn off with ?dev=0");
   } else {
     s.src = CDN;
   }
