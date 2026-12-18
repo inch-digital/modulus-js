@@ -1,0 +1,16 @@
+{
+  "name": "modulus-js",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Inch Modulus JavaScript for Webflow: Barba transitions, Lenis, GSAP features.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "version": "npm run build && git add dist",
+    "release": "npm version patch && git push --follow-tags"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}

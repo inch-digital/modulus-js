@@ -1,0 +1,30 @@
+<!-- Modulus JS loader. Plaats NA de Lenis- en Barba-scripts in Site settings > Footer code. -->
+<!-- Dev-modus: open de site met ?dev (blijft aan via localStorage), uitzetten met ?dev=0. -->
+<script>
+(function () {
+  var VERSION = "1.0.0"; // na een release hier ophogen
+  var CDN = "https://cdn.jsdelivr.net/gh/inch-digital/modulus-js@v" + VERSION + "/dist/main.js";
+  var LOCAL = "http://localhost:5173/src/main.js";
+  var params = new URLSearchParams(location.search);
+  if (params.has("dev")) {
+    if (params.get("dev") === "0") localStorage.removeItem("modulus-dev");
+    else localStorage.setItem("modulus-dev", "1");
+  }
+  var dev = localStorage.getItem("modulus-dev") === "1";
+  var s = document.createElement("script");
+  if (dev) {
+    s.type = "module";
+    s.src = LOCAL;
+    s.onerror = function () {
+      console.warn("[modulus] Lokale dev-server niet bereikbaar, CDN-versie geladen.");
+      var f = document.createElement("script");
+      f.src = CDN;
+      document.body.appendChild(f);
+    };
+    console.info("[modulus] DEV-modus: code van localhost. Uitzetten met ?dev=0");
+  } else {
+    s.src = CDN;
+  }
+  document.body.appendChild(s);
+})();
+</script>
