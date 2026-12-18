@@ -1,42 +1,42 @@
 # modulus-js
 
-De globale JavaScript voor Webflow-sites op de Modulus v4-starter van Inch.
+Global JavaScript for Webflow sites built on Inch's Modulus v4 starter.
 
-Alle code staat in één bestand, `src/global.js`, met de opzet van de Osmo Barba-boilerplate. Vite bouwt het naar `dist/main.js` en jsDelivr serveert dat gratis vanaf GitHub.
+All code lives in one file, `src/global.js`, structured like the Osmo Barba boilerplate. Vite builds it to `dist/main.js`, and jsDelivr serves that for free from GitHub.
 
-## Nieuwe site starten
-Deze repo is je sjabloon, net als Modulus v4 in Webflow.
-1. Klik op GitHub op **Use this template** > **Create a new repository**.
-2. Eigenaar `inch-digital`, naam bijvoorbeeld `klantnaam-js`, en zet hem op **Public**.
-3. Clone de nieuwe repo en open hem in VS Code of Cursor.
-4. Zet in de Webflow-footer van die site de loader (`loader/webflow-footer.html`) en verander `REPO` naar `inch-digital/klantnaam-js`.
-5. Verbeteringen die je in elke site wilt, doe je in `modulus-js` zelf.
+## Starting a new site
+This repo is a template, just like Modulus v4 in Webflow.
+1. On GitHub, click **Use this template** > **Create a new repository**.
+2. Owner `inch-digital`, a name like `clientname-js`, and set it to **Public**.
+3. Clone the new repo and open it in VS Code or Cursor.
+4. Add the loader (`loader/webflow-footer.html`) to that site's Webflow footer and set `REPO` to `inch-digital/clientname-js`.
+5. Improvements you want in every site go into `modulus-js` itself.
 
-## Eenmalig installeren
-1. Installeer [Node.js](https://nodejs.org) (LTS-versie).
-2. Installeer [GitHub Desktop](https://desktop.github.com) als je liever niet met de terminal werkt.
-3. Clone de repo van je site en open de map in VS Code of Cursor.
-4. Open de terminal in de editor en draai: `npm install`
+## One-time setup
+1. Install [Node.js](https://nodejs.org) (LTS version).
+2. Install [GitHub Desktop](https://desktop.github.com) if you'd rather not use the terminal.
+3. Clone your site's repo and open the folder in VS Code or Cursor.
+4. Open the terminal in the editor and run: `npm install`
 
-## Werken aan de code (live in Webflow)
-1. Draai `npm run dev` in de terminal. De dev-server draait op http://localhost:5173.
-2. Open je staging-site (`*.webflow.io`) met `?dev` achter de URL, bijvoorbeeld `https://jouwsite.webflow.io/?dev`.
-3. De site laadt nu je lokale code. Elke keer dat je een bestand opslaat, ververs je de pagina en zie je het resultaat.
-4. Dev-modus blijft aan in die browser tot je `?dev=0` opent.
+## Working on the code (live in Webflow)
+1. Run `npm run dev` in the terminal. The dev server runs on http://localhost:5173.
+2. Open your staging site (`*.webflow.io`) with `?dev` after the URL, for example `https://yoursite.webflow.io/?dev`.
+3. The site now loads your local code. Save a file, refresh the page and you see the result.
+4. Dev mode stays on in that browser until you open `?dev=0`.
 
-Gebruik hiervoor Chrome, Arc of Firefox. Safari blokkeert localhost-scripts op een https-pagina.
+Use Chrome, Arc or Firefox for this. Safari blocks localhost scripts on an https page.
 
-## Een nieuwe versie live zetten
-1. Commit je wijzigingen.
-2. Draai `npm run release`. Dit verhoogt het versienummer, bouwt `dist/main.js`, maakt een tag en pusht naar GitHub.
-3. Zet in Webflow (Site settings > Custom code > Footer) `VERSION` in de loader op het nieuwe nummer en publiceer.
+## Releasing a new version
+1. Commit your changes.
+2. Run `npm run release`. This bumps the version number, builds `dist/main.js`, creates a tag and pushes to GitHub.
+3. In Webflow (Site settings > Custom code > Footer), set `VERSION` in the loader to the new number and publish.
 
-Omdat elke versie een eigen URL heeft, blijft een klantsite op de versie staan waarmee hij live ging. Een update breekt dus nooit ongemerkt een oude site.
+Because every version has its own URL, a client site stays on the version it went live with. An update never silently breaks an older site.
 
-## Webflow-instelling
-Plak `loader/webflow-footer.html` in de footer code, ná de Lenis- en Barba-scripts. GSAP staat aan via Webflow's eigen GSAP-instelling.
+## Webflow setup
+Paste `loader/webflow-footer.html` into the footer code, after the Lenis and Barba scripts. GSAP is enabled through Webflow's built-in GSAP setting.
 
-## Structuur
-- `src/global.js`: alle code, in de secties van de Osmo-boilerplate. Eigen functies onder "YOUR FUNCTIONS GO BELOW HERE".
-- `loader/webflow-footer.html`: het script voor de Webflow-footer
-- `CLAUDE.md`: afspraken voor Claude als je met AI aan deze code werkt
+## Structure
+- `src/global.js`: all code, in the sections of the Osmo boilerplate. Your own functions go under "YOUR FUNCTIONS GO BELOW HERE".
+- `loader/webflow-footer.html`: the script for the Webflow footer.
+- `CLAUDE.md`: conventions for Claude when you work on this code with AI.
