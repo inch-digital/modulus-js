@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 
-// Dev: Webflow loads http://localhost:5173/src/main.js via the loader snippet.
+// Dev: Webflow loads http://localhost:5173/src/global.js via the loader snippet.
 // Build: one IIFE file at dist/main.js, served by jsDelivr from a git tag.
 export default defineConfig({
   server: {
@@ -15,7 +15,7 @@ export default defineConfig({
     minify: true,
     sourcemap: false,
     lib: {
-      entry: "src/main.js",
+      entry: "src/global.js",
       name: "Modulus",
       formats: ["iife"],
       fileName: () => "main.js",

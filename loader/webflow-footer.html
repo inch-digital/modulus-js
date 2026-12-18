@@ -2,9 +2,10 @@
 <!-- Dev-modus: open de site met ?dev (blijft aan via localStorage), uitzetten met ?dev=0. -->
 <script>
 (function () {
-  var VERSION = "1.0.0"; // na een release hier ophogen
-  var CDN = "https://cdn.jsdelivr.net/gh/inch-digital/modulus-js@v" + VERSION + "/dist/main.js";
-  var LOCAL = "http://localhost:5173/src/main.js";
+  var REPO = "inch-digital/modulus-js"; // per site: de repo van die klant, bv. "inch-digital/klantnaam-js"
+  var VERSION = "1.1.0"; // na een release hier ophogen
+  var CDN = "https://cdn.jsdelivr.net/gh/" + REPO + "@v" + VERSION + "/dist/main.js";
+  var LOCAL = "http://localhost:5173/src/global.js";
   var params = new URLSearchParams(location.search);
   if (params.has("dev")) {
     if (params.get("dev") === "0") localStorage.removeItem("modulus-dev");

@@ -2,12 +2,20 @@
 
 De globale JavaScript voor Webflow-sites op de Modulus v4-starter van Inch. Vervangt Slater.
 
-De code staat in `src/`, Vite bundelt alles naar één bestand (`dist/main.js`) en jsDelivr serveert dat gratis vanaf GitHub.
+Alle code staat in één bestand, `src/global.js`, met dezelfde opzet als de Osmo-boilerplate in Slater. Vite bouwt het naar `dist/main.js` en jsDelivr serveert dat gratis vanaf GitHub.
+
+## Nieuwe site starten
+Deze repo is je sjabloon, net als Modulus v4 in Webflow.
+1. Klik op GitHub op **Use this template** > **Create a new repository**.
+2. Eigenaar `inch-digital`, naam bijvoorbeeld `klantnaam-js`, en zet hem op **Public**.
+3. Clone de nieuwe repo en open hem in VS Code of Cursor.
+4. Zet in de Webflow-footer van die site de loader (`loader/webflow-footer.html`) en verander `REPO` naar `inch-digital/klantnaam-js`.
+5. Verbeteringen die je in elke site wilt, doe je in `modulus-js` zelf.
 
 ## Eenmalig installeren
 1. Installeer [Node.js](https://nodejs.org) (LTS-versie).
 2. Installeer [GitHub Desktop](https://desktop.github.com) als je liever niet met de terminal werkt.
-3. Clone deze repo en open de map in VS Code of Cursor.
+3. Clone de repo van je site en open de map in VS Code of Cursor.
 4. Open de terminal in de editor en draai: `npm install`
 
 ## Werken aan de code (live in Webflow)
@@ -29,7 +37,6 @@ Omdat elke versie een eigen URL heeft, blijft een klantsite op de versie staan w
 Plak `loader/webflow-footer.html` in de footer code, ná de Lenis- en Barba-scripts. GSAP staat aan via Webflow's eigen GSAP-instelling.
 
 ## Structuur
-- `src/core/`: Barba, Lenis, transities, thema, page reset
-- `src/components/`: nav en formulieren
-- `src/features/`: losse features zoals split-reveal en anchor-scroll
+- `src/global.js`: alle code, in de secties van de Osmo-boilerplate. Eigen functies onder "YOUR FUNCTIONS GO BELOW HERE".
+- `loader/webflow-footer.html`: het script voor de Webflow-footer
 - `CLAUDE.md`: afspraken voor Claude als je met AI aan deze code werkt

@@ -1,30 +1,28 @@
 # modulus-js
 
-Global JavaScript for Webflow sites built on the Modulus v4 starter (Inch). Replaces the old Slater project.
+Global JavaScript for Webflow sites built on the Modulus v4 starter (Inch). Replaces Slater.
+This repo is a GitHub template: every client site gets its own copy (`inch-digital/<client>-js`).
 
 ## Stack
-- Barba.js (@barba/core) and Lenis are loaded via `<script>` tags in the Webflow footer, as globals (`barba`, `Lenis`).
-- GSAP and its plugins come from Webflow's built-in GSAP setting (global `gsap`, `ScrollTrigger`, `SplitText`, `CustomEase`).
-- This repo is bundled by Vite into one IIFE file: `dist/main.js`, served from jsDelivr.
+- Everything lives in ONE file: `src/global.js`, the Osmo Barba boilerplate. Keep that structure; do not split it into modules (Rik's choice).
+- Barba.js and Lenis are loaded via `<script>` tags in the Webflow footer, as globals (`barba`, `Lenis`).
+- GSAP and its plugins come from Webflow's built-in GSAP setting (globals `gsap`, `ScrollTrigger`, `SplitText`, `CustomEase`).
+- Vite builds `src/global.js` into one IIFE file, `dist/main.js`, served from jsDelivr.
 - Do NOT import gsap/barba/lenis from npm; always use the globals.
 
-## Structure
-- `src/main.js`: entry; sets up GSAP and starts Barba.
-- `src/core/`: state, config, Lenis, theme, page reset, Barba hooks and transitions, function registry.
-- `src/components/`: code tied to persistent Webflow components (nav, forms).
-- `src/features/`: per-page features, gated by `has(selector)` in `registry.js`.
-- `src/utils/`: small helpers.
+## Sections in src/global.js (keep this order)
+GLOBAL SETTINGS, FUNCTION REGISTRY, PAGE TRANSITIONS, BARBA HOOKS + INIT, GENERIC + HELPERS, WEBFLOW SPA FORMS + TURNSTILE RESET, YOUR FUNCTIONS GO BELOW HERE.
 
 ## Conventions
-- New feature: create `src/features/<name>.js` exporting `init<Name>()`, register it in `initAfterEnterFunctions` in `src/core/registry.js`, gated with `has('[data-...]')`.
-- Always query inside `state.nextPage` (the Barba container), never `document`, so features work after page transitions.
-- Clean up (kill tweens, ScrollTriggers, SplitText, listeners) in a matching cleanup if a feature persists state.
-- Respect `state.reducedMotion`.
-- Use data attributes as hooks (`data-split`, `data-anchor-target`, `data-page-theme`, ...), never Webflow classes. See the Modulus rules doc for the attribute list.
-- Use `state.lenis?.scrollTo` for scrolling.
-- Keep code plain ES modules, no TypeScript, no framework.
+- New feature: add `function initSomething()` under "YOUR FUNCTIONS GO BELOW HERE" and register it in `initAfterEnterFunctions` with `if (has('[data-something]')) initSomething();`.
+- Query inside `nextPage` (the Barba container), never `document`, so features work after page transitions.
+- Kill tweens, ScrollTriggers, SplitText and listeners when a page leaves if a feature keeps state.
+- Respect `reducedMotion`.
+- Use data attributes as hooks (`data-split`, `data-anchor-target`, `data-page-theme`, ...), never Webflow classes. See the Modulus rules doc.
+- Scroll with `lenis?.scrollTo`.
+- Plain JavaScript, no TypeScript, no framework.
 
 ## Release
 - `npm run dev` serves `src/` on http://localhost:5173 for the `?dev` loader.
-- `npm run release` bumps the patch version, builds, commits `dist/`, tags and pushes. Then bump `VERSION` in the Webflow loader snippet (`loader/webflow-footer.html`).
+- `npm run release` bumps the patch version, builds, commits `dist/`, tags and pushes. Then bump `VERSION` in the site's Webflow loader.
 - `dist/` is committed on purpose: jsDelivr serves it from the git tag.
